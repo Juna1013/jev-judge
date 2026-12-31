@@ -1,5 +1,6 @@
+// 開発中は手元の採点サーバー、公開後は画面と同じ URL の API を呼ぶ（振り分けは vercel.json）
 // サーバーの場所を変えるときは apps/web/.env に VITE_API_URL=... と書く
-const BASE: string = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
+const BASE: string = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? "http://127.0.0.1:8000" : "");
 
 // ---- 型（server/schemas.py と同じ形） ----
 
