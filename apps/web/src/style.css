@@ -36,6 +36,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 80px; display: grid
 .load-error { grid-column: 1 / -1; justify-items: start; }
 
 /* ---- 問題の一覧 ---- */
+.themes { display: grid; gap: 24px; }
+.theme h2 { margin-bottom: 6px; padding: 0 12px 6px 16px; border-bottom: 2px solid var(--board); color: var(--board); font-size: 1rem; }
 .questions { display: grid; gap: 2px; }
 .questions button { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 8px; width: 100%; padding: 10px 12px; border: 0; border-left: 4px solid transparent; background: none; color: var(--ink); font-weight: normal; line-height: 1.5; text-align: left; white-space: normal; }
 .questions button[aria-current] { background: var(--paper); border-left-color: var(--board); font-weight: 600; }
@@ -75,5 +77,5 @@ summary { cursor: pointer; font-size: 0.9rem; color: var(--board); width: fit-co
   main { grid-template-columns: minmax(0, 1fr); padding: 16px 12px 60px; }
   .top { padding-inline: 12px; }
   .paper { padding: 16px; }
-  .questions { max-height: 13.5em; overflow: auto; border: 1px solid var(--line); }
+  .themes { max-height: 17em; overflow: auto; border: 1px solid var(--line); padding-top: 10px; }
 }

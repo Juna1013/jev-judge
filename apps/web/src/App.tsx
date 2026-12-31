@@ -30,6 +30,7 @@ export function App() {
   }
   useEffect(load, []);
 
+  const themes = [...new Set(questions.map((q) => q.theme))];
   const question = questions.find((q) => q.id === selected);
   const sheet = sheets[selected] ?? BLANK;
 
@@ -61,21 +62,26 @@ export function App() {
         )}
         {question && (
           <>
-            <nav aria-label="問題を選ぶ">
-              <ul className="questions">
-                {questions.map((q) => {
-                  const graded = sheets[q.id]?.graded;
-                  return (
-                    <li key={q.id}>
-                      <button aria-current={q.id === selected ? "true" : undefined} onClick={() => setSelected(q.id)}>
-                        <span className="question-id">{q.id}</span>
-                        <span>{q.question}</span>
-                        {graded && <span className="nav-score">{graded.result.score}点</span>}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+            <nav className="themes" aria-label="問題を選ぶ">
+              {themes.map((theme) => (
+                <section key={theme} className="theme">
+                  {theme && <h2>{theme}</h2>}
+                  <ul className="questions">
+                    {questions.filter((q) => q.theme === theme).map((q) => {
+                      const graded = sheets[q.id]?.graded;
+                      return (
+                        <li key={q.id}>
+                          <button aria-current={q.id === selected ? "true" : undefined} onClick={() => setSelected(q.id)}>
+                            <span className="question-id">{q.id}</span>
+                            <span>{q.question}</span>
+                            {graded && <span className="nav-score">{graded.result.score}点</span>}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ))}
             </nav>
             <div className="work">
               <form className="paper" onSubmit={submit}>
