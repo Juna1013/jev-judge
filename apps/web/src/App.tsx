@@ -1,0 +1,109 @@
+import { useEffect, useState, type FormEvent } from "react";
+import { getQuestions, gradeAnswer, type GradeResult, type Question } from "./api";
+import { Result } from "./Result";
+
+/** 1問分の入力と結果。問題を切り替えても残るように、問題ごとに持つ。 */
+interface Sheet {
+  answer: string;
+  grading: boolean;
+  error: string;
+  graded: { answer: string; result: GradeResult } | null;
+}
+
+const BLANK: Sheet = { answer: "", grading: false, error: "", graded: null };
+
+export function App() {
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [loadError, setLoadError] = useState("");
+  const [selected, setSelected] = useState("");
+  const [sheets, setSheets] = useState<Record<string, Sheet>>({});
+
+  function load() {
+    setLoadError("");
+    getQuestions().then(
+      (list) => {
+        setQuestions(list);
+        setSelected(list[0]?.id ?? "");
+      },
+      (e: Error) => setLoadError(e.message),
+    );
+  }
+  useEffect(load, []);
+
+  const question = questions.find((q) => q.id === selected);
+  const sheet = sheets[selected] ?? BLANK;
+
+  function update(id: string, part: Partial<Sheet>) {
+    setSheets((all) => ({ ...all, [id]: { ...(all[id] ?? BLANK), ...part } }));
+  }
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    const { id } = question!;
+    const { answer } = sheet;
+    update(id, { grading: true, error: "" });
+    try {
+      update(id, { grading: false, graded: { answer, result: await gradeAnswer(id, answer) } });
+    } catch (e) {
+      update(id, { grading: false, error: (e as Error).message });
+    }
+  }
+
+  return (
+    <>
+      <header className="top"><h1>記述採点</h1></header>
+      <main>
+        {loadError && (
+          <div className="paper load-error">
+            <p className="error" role="alert">{loadError}</p>
+            <button onClick={load}>もう一度読み込む</button>
+          </div>
+        )}
+        {question && (
+          <>
+            <nav aria-label="問題を選ぶ">
+              <ul className="questions">
+                {questions.map((q) => {
+                  const graded = sheets[q.id]?.graded;
+                  return (
+                    <li key={q.id}>
+                      <button aria-current={q.id === selected ? "true" : undefined} onClick={() => setSelected(q.id)}>
+                        <span className="question-id">{q.id}</span>
+                        <span>{q.question}</span>
+                        {graded && <span className="nav-score">{graded.result.score}点</span>}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            <div className="work">
+              <form className="paper" onSubmit={submit}>
+                <h2><span className="question-id">{question.id}</span>{question.question}</h2>
+                <textarea
+                  className="ruled"
+                  rows={8}
+                  maxLength={5000}
+                  aria-label="解答"
+                  placeholder="ここに解答を書いてください"
+                  value={sheet.answer}
+                  onChange={(e) => update(selected, { answer: e.target.value })}
+                />
+                {sheet.error && <p className="error" role="alert">{sheet.error}</p>}
+                <div className="actions">
+                  <span className="count">{sheet.answer.length}文字</span>
+                  <button className="primary" disabled={sheet.grading || !sheet.answer.trim()}>
+                    {sheet.grading ? "採点しています…" : "採点する"}
+                  </button>
+                </div>
+              </form>
+              {sheet.graded && (
+                <Result key={selected} result={sheet.graded.result} changed={sheet.graded.answer !== sheet.answer} />
+              )}
+            </div>
+          </>
+        )}
+      </main>
+    </>
+  );
+}

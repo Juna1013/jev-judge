@@ -1,0 +1,79 @@
+/* 答案用紙・赤ペン・蛍光マーカー・黒板の緑。赤は採点の印と得点、黄は要確認だけに使う。 */
+:root {
+  color-scheme: light;
+  --desk: #e9eeec;
+  --paper: #ffffff;
+  --ink: #1c2826;
+  --ink-soft: #566663;
+  --line: #cfd9d6;
+  --rule: #dce8f0;
+  --board: #1d5a49;
+  --board-dark: #143f34;
+  --red: #c9302a;
+  --marker: #ffe45c;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--desk);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h2 { font-size: 1.2rem; line-height: 1.5; overflow-wrap: anywhere; }
+p { overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid #4a90c2; outline-offset: 2px; }
+
+/* ---- 枠 ---- */
+.top { padding: 12px 24px; background: var(--board); color: #fff; }
+.top h1 { font-size: 1.1rem; max-width: 1132px; margin: 0 auto; }
+main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 80px; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; align-items: start; }
+.paper { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 24px; display: grid; gap: 16px; }
+.paper > * { min-width: 0; }
+.work { display: grid; gap: 20px; }
+.load-error { grid-column: 1 / -1; justify-items: start; }
+
+/* ---- 問題の一覧 ---- */
+.questions { display: grid; gap: 2px; }
+.questions button { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 8px; width: 100%; padding: 10px 12px; border: 0; border-left: 4px solid transparent; background: none; color: var(--ink); font-weight: normal; line-height: 1.5; text-align: left; white-space: normal; }
+.questions button[aria-current] { background: var(--paper); border-left-color: var(--board); font-weight: 600; }
+.question-id { color: var(--board); font-weight: 700; }
+h2 .question-id { margin-right: 0.7em; }
+.nav-score { color: var(--red); font-weight: 700; white-space: nowrap; }
+
+/* ---- 解答 ---- */
+textarea { display: block; font: inherit; color: inherit; width: 100%; padding: 0 12px; border: 1px solid #8fa19d; border-radius: 4px; resize: vertical; }
+::placeholder { color: #6b7a77; }
+.ruled { line-height: 32px; background: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px) local; }
+button { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 7px 16px; border: 1px solid var(--board); border-radius: 4px; background: #fff; color: var(--board); cursor: pointer; white-space: nowrap; }
+button:hover:not(:disabled) { background: #dbe8e3; }
+button.primary { background: var(--board); color: #fff; padding-inline: 28px; }
+button.primary:hover:not(:disabled) { background: var(--board-dark); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.actions { display: flex; justify-content: space-between; align-items: center; }
+.count, .note { font-size: 0.875rem; color: var(--ink-soft); }
+.error { background: #fbe9e7; border-left: 4px solid var(--red); padding: 10px 14px; }
+.hint { background: #fff8d1; border-left: 4px solid #d9b400; padding: 10px 14px; }
+
+/* ---- 採点結果 ---- */
+.result-head { display: flex; justify-content: space-between; gap: 16px; }
+.score { color: var(--red); text-align: right; white-space: nowrap; line-height: 1.2; }
+.score strong { font-size: 2.6rem; font-variant-numeric: tabular-nums; }
+.score small { display: block; font-size: 0.8rem; color: var(--ink-soft); }
+.graded li { display: grid; grid-template-columns: 28px 1fr auto; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.graded li:last-child { border-bottom: 1px solid var(--line); }
+.mark { width: 28px; height: 28px; fill: none; stroke: var(--red); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.earned { color: var(--red); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.earned strong { font-size: 1.2rem; }
+.marker { background: var(--marker); color: var(--ink); padding: 0 4px; font-weight: 600; }
+summary { cursor: pointer; font-size: 0.9rem; color: var(--board); width: fit-content; }
+.model-answer { white-space: pre-wrap; margin-top: 8px; padding-left: 16px; border-left: 3px solid var(--line); }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 16px 12px 60px; }
+  .top { padding-inline: 12px; }
+  .paper { padding: 16px; }
+  .questions { max-height: 13.5em; overflow: auto; border: 1px solid var(--line); }
+}
