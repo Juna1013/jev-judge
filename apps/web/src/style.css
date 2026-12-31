@@ -29,6 +29,24 @@
   background: var(--bg);
 }
 
+/* マーカーの色とボタンの色は、ダークモードでも同じものを使う */
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #14171f;
+  --card: #1d212b;
+  --ink: #e8ebf1;
+  --ink-soft: #a3abba;
+  --line: #333947;
+  --blue: #6cbcff;
+  --blue-pale: #16324a;
+  --blue-line: #2c5f88;
+  --field-line: #6f788a;
+  --placeholder: #98a1b0;
+  --error: #4a1f30;
+  --hint: #3b3413;
+  --hint-line: #8f7a10;
+}
+
 * { box-sizing: border-box; }
 body { margin: 0; }
 h2, p, ol, ul { margin: 0; padding: 0; }
@@ -38,10 +56,11 @@ p { overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid var(--azure); outline-offset: 2px; }
 
 /* ---- 枠 ---- */
-main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 80px; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 28px; align-items: start; }
+main { max-width: 1180px; margin: 0 auto; padding: 14px 24px 80px; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 28px; align-items: start; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; gap: 16px; }
 .card > * { min-width: 0; }
 .work { display: grid; gap: 20px; }
+.mode { grid-column: 1 / -1; justify-self: end; margin-bottom: -14px; padding: 5px 14px; font-size: 0.8rem; }
 .load-error { grid-column: 1 / -1; justify-items: start; }
 
 /* ---- 問題の一覧 ---- */
@@ -92,7 +111,7 @@ summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--blu
 
 /* 狭い画面では、一覧を問題番号のタグにして全テーマを一度に見せる。問題文は選ぶと下に出る */
 @media (max-width: 860px) {
-  main { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px 12px 60px; }
+  main { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 10px 12px 60px; }
   .card { padding: 16px; }
   .themes { gap: 16px; }
   .theme h2 { padding-left: 4px; }

@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9' fill='none' stroke='%23009bfa' stroke-width='3'/></svg>" />
     <title>記述採点</title>
+    <script>
+      // 前回選んだ配色、なければ端末の設定に合わせる。読み込み時にちらつかないよう、画面より先に決める
+      let saved = null;
+      try { saved = localStorage.getItem("color-mode"); } catch {}
+      document.documentElement.dataset.mode = saved ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
   </head>
   <body>
     <div id="root"></div>

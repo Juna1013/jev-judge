@@ -12,6 +12,20 @@ interface Sheet {
 
 const BLANK: Sheet = { answer: "", grading: false, error: "", graded: null };
 
+/** 配色の切り替え。最初の配色は index.html で決めている */
+function ModeButton() {
+  const [mode, setMode] = useState(document.documentElement.dataset.mode);
+  const next = mode === "dark" ? "light" : "dark";
+
+  function toggle() {
+    document.documentElement.dataset.mode = next;
+    setMode(next);
+    try { localStorage.setItem("color-mode", next); } catch { /* 保存できない環境では、開いている間だけ切り替わる */ }
+  }
+
+  return <button className="mode" onClick={toggle}>{next === "dark" ? "ダークモードにする" : "ライトモードにする"}</button>;
+}
+
 export function App() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [loadError, setLoadError] = useState("");
@@ -52,6 +66,7 @@ export function App() {
 
   return (
     <main>
+      <ModeButton />
       {loadError && (
         <div className="card load-error">
           <p className="error" role="alert">{loadError}</p>
