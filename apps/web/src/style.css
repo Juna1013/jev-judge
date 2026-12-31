@@ -47,6 +47,10 @@
   --hint-line: #8f7a10;
 }
 
+/* 配色の切り替えにかける時間 */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.8s; animation-timing-function: ease-in-out; }
+::view-transition { pointer-events: none; }
+
 * { box-sizing: border-box; }
 body { margin: 0; }
 h2, p, ol, ul { margin: 0; padding: 0; }

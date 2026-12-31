@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { getQuestions, gradeAnswer, type GradeResult, type Question } from "./api";
 import { Result } from "./Result";
 
@@ -17,9 +18,16 @@ function ModeButton() {
   const [mode, setMode] = useState(document.documentElement.dataset.mode);
   const next = mode === "dark" ? "light" : "dark";
 
-  function toggle() {
+  function apply() {
     document.documentElement.dataset.mode = next;
-    setMode(next);
+    flushSync(() => setMode(next));
+  }
+
+  function toggle() {
+    // 画面全体をゆっくり重ねて切り替える（速さは style.css）。対応していないブラウザと、動きを減らす設定ではすぐに切り替える
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !still) document.startViewTransition(apply);
+    else apply();
     try { localStorage.setItem("color-mode", next); } catch { /* 保存できない環境では、開いている間だけ切り替わる */ }
   }
 
