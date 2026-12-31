@@ -1,0 +1,22 @@
+# Python 側（apps/api と packages/judge）をまとめる uv ワークスペース。`uv sync` で両方入る
+[project]
+name = "jev-judge"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["judge", "judge-api"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["apps/api", "packages/judge"]
+
+[tool.uv.sources]
+judge = { workspace = true }
+judge-api = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["apps/api/tests"]
