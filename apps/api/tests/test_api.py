@@ -10,6 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 from typesafe_sdk import Score, TypeSafeError
 
+from judge.make_rubric import pair_up
 from server.app import create_app
 
 RUBRIC = {"questions": [{
@@ -91,3 +92,9 @@ def test_cors_allows_only_the_frontend(api):
 def test_real_rubric_loads():
     with TestClient(create_app(FakeJev)) as api:
         assert len(api.get("/api/questions").json()) > 0
+
+
+def test_heading_becomes_theme_of_following_questions():
+    lines = ["＜植物＞", "問1", "答1", "問2", "答2", "＜動物＞", "問3", "答3"]
+    kinds = ["heading", "question", "answer", "question", "answer", "heading", "question", "answer"]
+    assert [item["theme"] for item in pair_up(lines, kinds)] == ["植物", "植物", "動物"]
