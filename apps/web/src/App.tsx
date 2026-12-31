@@ -51,64 +51,61 @@ export function App() {
   }
 
   return (
-    <>
-      <header className="top"><h1>記述採点</h1></header>
-      <main>
-        {loadError && (
-          <div className="paper load-error">
-            <p className="error" role="alert">{loadError}</p>
-            <button onClick={load}>もう一度読み込む</button>
+    <main>
+      {loadError && (
+        <div className="card load-error">
+          <p className="error" role="alert">{loadError}</p>
+          <button onClick={load}>もう一度読み込む</button>
+        </div>
+      )}
+      {question && (
+        <>
+          <nav className="themes" aria-label="問題を選ぶ">
+            {themes.map((theme) => (
+              <section key={theme} className="theme">
+                {theme && <h2>{theme}</h2>}
+                <ul className="questions">
+                  {questions.filter((q) => q.theme === theme).map((q) => {
+                    const graded = sheets[q.id]?.graded;
+                    return (
+                      <li key={q.id}>
+                        <button aria-current={q.id === selected ? "true" : undefined} onClick={() => setSelected(q.id)}>
+                          <span className="question-id">{q.id}</span>
+                          <span className="question-text">{q.question}</span>
+                          {graded && <span className="nav-score">{graded.result.score}点</span>}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+          </nav>
+          <div className="work">
+            <form className="card" onSubmit={submit}>
+              <h2><span className="question-id">{question.id}</span>{question.question}</h2>
+              <textarea
+                rows={8}
+                maxLength={5000}
+                aria-label="解答"
+                placeholder="ここに解答を書いてください"
+                value={sheet.answer}
+                onChange={(e) => update(selected, { answer: e.target.value })}
+              />
+              {sheet.error && <p className="error" role="alert">{sheet.error}</p>}
+              <div className="actions">
+                <span className="count">{sheet.answer.length}文字</span>
+                <button className="primary" disabled={sheet.grading || !sheet.answer.trim()}>
+                  {sheet.grading ? "採点しています…" : "採点する"}
+                </button>
+              </div>
+            </form>
+            {sheet.graded && (
+              <Result key={selected} result={sheet.graded.result} changed={sheet.graded.answer !== sheet.answer} />
+            )}
           </div>
-        )}
-        {question && (
-          <>
-            <nav className="themes" aria-label="問題を選ぶ">
-              {themes.map((theme) => (
-                <section key={theme} className="theme">
-                  {theme && <h2>{theme}</h2>}
-                  <ul className="questions">
-                    {questions.filter((q) => q.theme === theme).map((q) => {
-                      const graded = sheets[q.id]?.graded;
-                      return (
-                        <li key={q.id}>
-                          <button aria-current={q.id === selected ? "true" : undefined} onClick={() => setSelected(q.id)}>
-                            <span className="question-id">{q.id}</span>
-                            <span>{q.question}</span>
-                            {graded && <span className="nav-score">{graded.result.score}点</span>}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </section>
-              ))}
-            </nav>
-            <div className="work">
-              <form className="paper" onSubmit={submit}>
-                <h2><span className="question-id">{question.id}</span>{question.question}</h2>
-                <textarea
-                  rows={8}
-                  maxLength={5000}
-                  aria-label="解答"
-                  placeholder="ここに解答を書いてください"
-                  value={sheet.answer}
-                  onChange={(e) => update(selected, { answer: e.target.value })}
-                />
-                {sheet.error && <p className="error" role="alert">{sheet.error}</p>}
-                <div className="actions">
-                  <span className="count">{sheet.answer.length}文字</span>
-                  <button className="primary" disabled={sheet.grading || !sheet.answer.trim()}>
-                    {sheet.grading ? "採点しています…" : "採点する"}
-                  </button>
-                </div>
-              </form>
-              {sheet.graded && (
-                <Result key={selected} result={sheet.graded.result} changed={sheet.graded.answer !== sheet.answer} />
-              )}
-            </div>
-          </>
-        )}
-      </main>
-    </>
+        </>
+      )}
+    </main>
   );
 }
