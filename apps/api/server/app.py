@@ -48,7 +48,7 @@ def create_app(make_client=lambda: TypeSafeClient(model=MODEL), rubric_path=ROOT
 
     @app.get("/api/questions", summary="問題の一覧")
     def list_questions() -> list[Question]:
-        return [Question(id=q["id"], question=q["question"]) for q in app.state.rubric.values()]
+        return [Question(id=q["id"], theme=q.get("theme", ""), question=q["question"]) for q in app.state.rubric.values()]
 
     @app.post(
         "/api/questions/{question_id}/grade",

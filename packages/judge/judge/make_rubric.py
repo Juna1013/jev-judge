@@ -3,7 +3,7 @@
 使い方: uv run python -m judge.make_rubric data/data.txt（結果は data/data_rubric.json）
 
 1. 各行が見出し・問題文・解答例のどれかを Jev が判定する
-2. 解答例を文ごとに分けて採点ポイントにする（コード）
+2. 見出しをその後の問題のテーマにし、解答例を文ごとに分けて採点ポイントにする（コード）
 3. 各ポイントの重要度を Jev が判定する
 4. 重要度に比例して25点を割り振る（コード）
 5. 各ポイントのキーワードを選ぶ（候補はコードで取り出し、Jev が選ぶ）
@@ -63,14 +63,16 @@ def classify_lines(client, pool, lines):
 
 
 def pair_up(lines, kinds):
-    """問題文と、それに続く解答例を組にする。"""
-    items = []
+    """問題文と、それに続く解答例を組にする。直前の見出しをテーマとして付ける。"""
+    items, theme = [], ""
     for line, kind in zip(lines, kinds):
-        if kind == "question":
+        if kind == "heading":
+            theme = line.strip("＜＞<>【】■# 　")
+        elif kind == "question":
             if items and not items[-1]["answer"]:
                 items[-1]["question"] += "\n" + line  # 問題文が複数行にわたる場合
             else:
-                items.append({"question": line, "answer": []})
+                items.append({"theme": theme, "question": line, "answer": []})
         elif kind == "answer":
             if not items:
                 raise JudgeError(f"問題文より前に解答例があります: {line[:40]}")
@@ -212,6 +214,7 @@ def make_questions(client, pool, text):
     questions = [
         {
             "id": f"Q{n}",
+            "theme": item["theme"],
             "question": item["question"],
             "model_answer": "\n".join(item["answer"]),
             "points": points,

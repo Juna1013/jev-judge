@@ -14,6 +14,7 @@ class ErrorBody(BaseModel):
 
 class Question(BaseModel):
     id: str = Field(description="Q1, Q2, …")
+    theme: str = Field(description="授業のテーマ。ないときは空")
     question: str
 
 
