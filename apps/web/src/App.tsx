@@ -87,7 +87,6 @@ export function App() {
               <form className="paper" onSubmit={submit}>
                 <h2><span className="question-id">{question.id}</span>{question.question}</h2>
                 <textarea
-                  className="ruled"
                   rows={8}
                   maxLength={5000}
                   aria-label="解答"

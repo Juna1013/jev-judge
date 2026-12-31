@@ -6,7 +6,6 @@
   --ink: #1c2826;
   --ink-soft: #566663;
   --line: #cfd9d6;
-  --rule: #dce8f0;
   --board: #1d5a49;
   --board-dark: #143f34;
   --red: #c9302a;
@@ -46,9 +45,8 @@ h2 .question-id { margin-right: 0.7em; }
 .nav-score { color: var(--red); font-weight: 700; white-space: nowrap; }
 
 /* ---- 解答 ---- */
-textarea { display: block; font: inherit; color: inherit; width: 100%; padding: 0 12px; border: 1px solid #8fa19d; border-radius: 4px; resize: vertical; }
+textarea { display: block; font: inherit; color: inherit; width: 100%; padding: 10px 12px; border: 1px solid #8fa19d; border-radius: 4px; resize: vertical; }
 ::placeholder { color: #6b7a77; }
-.ruled { line-height: 32px; background: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px) local; }
 button { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 7px 16px; border: 1px solid var(--board); border-radius: 4px; background: #fff; color: var(--board); cursor: pointer; white-space: nowrap; }
 button:hover:not(:disabled) { background: #dbe8e3; }
 button.primary { background: var(--board); color: #fff; padding-inline: 28px; }
