@@ -15,6 +15,7 @@ from server.app import create_app
 
 RUBRIC = {"questions": [{
     "id": "Q1",
+    "theme": "植物",
     "question": "光合成について述べなさい。",
     "model_answer": "光で糖を作る反応である。葉緑体で行われる。",
     "points": [
@@ -57,7 +58,7 @@ def grade(api, answer, question_id="Q1"):
 
 
 def test_question_list_does_not_reveal_answers(api):
-    assert api.get("/api/questions").json() == [{"id": "Q1", "question": "光合成について述べなさい。"}]
+    assert api.get("/api/questions").json() == [{"id": "Q1", "theme": "植物", "question": "光合成について述べなさい。"}]
 
 
 def test_grading(api):
@@ -91,7 +92,8 @@ def test_cors_allows_only_the_frontend(api):
 
 def test_real_rubric_loads():
     with TestClient(create_app(FakeJev)) as api:
-        assert len(api.get("/api/questions").json()) > 0
+        themes = [q["theme"] for q in api.get("/api/questions").json()]
+    assert themes == ["加速度計"] * 6 + ["RF-ID"] * 3
 
 
 def test_heading_becomes_theme_of_following_questions():
