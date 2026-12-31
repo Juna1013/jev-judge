@@ -106,3 +106,15 @@ uv run python -m judge.evaluate
 
 - Vercel の環境変数に `TYPESAFE_API_KEY` を登録してください。変更後は再デプロイが必要です。
 - ログイン機能がないので、Vercel の Deployment Protection で **All Deployments** を保護してください。保護しないと、URL を知っている人が誰でも採点できます。
+
+## Tech stack 🛠️
+
+| 分類 | 技術 |
+|---|---|
+| 画面 | [React](https://react.dev) 19、[TypeScript](https://www.typescriptlang.org) 7、[Vite](https://vite.dev) 8 |
+| 採点 API | [Python](https://www.python.org) 3.13、[FastAPI](https://fastapi.tiangolo.com)、[Uvicorn](https://uvicorn.dev) |
+| 採点モデル | [TypeSafe AI](https://docs.typesafe.ai) の Jev（`typesafe-sdk`） |
+| キーワードの抽出 | [Janome](https://mocobeta.github.io/janome/)（日本語の形態素解析） |
+| テスト | [pytest](https://docs.pytest.org) |
+| モノレポの管理 | npm workspaces、[uv](https://docs.astral.sh/uv/) workspaces |
+| デプロイ | [Vercel](https://vercel.com) |
